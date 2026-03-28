@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Delivery Predictor</title>
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: white; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; max-width: 450px; }
+        h2 { text-align: center; color: #ff4757; margin-bottom: 25px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #2f3542; font-size: 14px; }
+        input, select { width: 100%; padding: 12px; border: 1.5px solid #dcdde1; border-radius: 10px; box-sizing: border-box; outline: none; transition: 0.3s; }
+        input:focus, select:focus { border-color: #ff4757; }
+        button { width: 100%; padding: 15px; background: #ff4757; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+        button:hover { background: #e84118; }
+        .result-box { margin-top: 25px; padding: 15px; background: #fff2f2; border-left: 5px solid #ff4757; border-radius: 8px; text-align: center; }
+        .result-text { font-size: 18px; color: #2f3542; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🚚 Delivery Express</h2>
+        <form action="/predict" method="POST">
+            <div class="form-group">
+                <label>Distance (km)</label>
+                <input type="number" name="distance" step="0.01" placeholder="e.g. 5.5" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Preparation Time (min)</label>
+                <input type="number" name="prep_time" placeholder="e.g. 15" required>
+            </div>
+
+            <div class="form-group">
+                <label>Courier Experience (years)</label>
+                <input type="number" name="experience" step="0.1" placeholder="e.g. 2.5" required>
+            </div>
+
+            <div class="form-group">
+                <label>Weather</label>
+                <select name="weather">
+                    <option value="Clear">Clear</option>
+                    <option value="Rainy">Rainy</option>
+                    <option value="Foggy">Foggy</option>
+                    <option value="Windy">Windy</option>
+                    <option value="Snowy">Snowy</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Traffic Level</label>
+                <select name="traffic">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Time of Day</label>
+                <select name="time">
+                    <option value="Morning">Morning</option>
+                    <option value="Afternoon">Afternoon</option>
+                    <option value="Evening">Evening</option>
+                    <option value="Night">Night</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Vehicle Type</label>
+                <select name="vehicle">
+                    <option value="Bike">Bike</option>
+                    <option value="Scooter">Scooter</option>
+                    <option value="Car">Car</option>
+                </select>
+            </div>
+
+            <button type="submit">Predict Arrival Time</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-box">
+            <div class="result-text">{{ prediction_text }}</div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
